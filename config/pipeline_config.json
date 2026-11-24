@@ -1,0 +1,13 @@
+{
+  "raw_dir": "data/raw",
+  "processed_dir": "data/processed",
+  "reports_dir": "docs/week3",
+  "files": {
+    "train": "train.csv",
+    "test": "test.csv",
+    "store": "store.csv"
+  },
+  "validation_weeks": 6,
+  "competition_distance_fill": "median",
+  "random_seed": 42
+}
