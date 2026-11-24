@@ -1,8 +1,13 @@
+# Environment
 .venv/
 __pycache__/
-*.py[cod]
-.ipynb_checkpoints/
+*.pyc
+.pytest_cache/
+
+# Data (public dataset is downloaded from Kaggle, not committed)
 data/raw/
 data/processed/
-models/
+
+# Secrets
 .env
+*.key

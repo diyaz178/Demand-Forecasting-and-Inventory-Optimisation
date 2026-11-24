@@ -1,0 +1,12 @@
+step,rows_before,rows_after,rows_changed,note
+ensure_datetime,1017209,1017209,0,Date parsed to datetime64
+derive_day_of_week,1017209,1017209,0,0 missing DayOfWeek values recomputed from Date
+drop_missing_critical,1017209,1017209,0,0 rows missing Store/Sales/Open/Promo/holiday values removed
+standardise_state_holiday,1017209,1017209,0,Unified integer 0 and text '0'; allowed codes 0/a/b/c
+drop_duplicate_store_days,1017209,1017209,0,One row per Store and Date
+remove_closed_days,1017209,844392,172817,172817 closed-store days removed
+remove_open_zero_sales,844392,844338,54,54 open days with zero sales removed
+store_competition_distance,1115,1115,0,3 missing values filled with median (2325 m) and flagged
+store_competition_open_since,1115,1115,0,354 unknown opening dates set to 0 (unknown)
+store_promo2_fields,1115,1115,0,544 stores without Promo2 given 0 / 'None'
+test_missing_open,41088,41088,0,11 missing Open values in test.csv set to 1 (open)

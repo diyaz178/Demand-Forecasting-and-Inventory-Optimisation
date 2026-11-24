@@ -1,0 +1,3 @@
+model,rmspe
+Naive median (Store x DayOfWeek x Promo),0.14494286493220546
+Random forest (engineered features),0.16014677298039695
