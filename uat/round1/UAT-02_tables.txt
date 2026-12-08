@@ -1,0 +1,13 @@
+{'predictions': 29329, 'sales_clean': 439929, 'store_clean': 1115, 'test_clean': 33708}
+prediction dates: 2014-06-20 2014-07-31
+chart_actual_vs_forecast.png
+chart_feature_importance.png
+chart_rmspe_by_store_type.png
+chart_weekly_sales.png
+cleaning_log.csv
+feature_importance.csv
+model_results.csv
+pipeline.log
+rmspe_by_store_type.csv
+validation_predictions.csv
+validation_report.csv

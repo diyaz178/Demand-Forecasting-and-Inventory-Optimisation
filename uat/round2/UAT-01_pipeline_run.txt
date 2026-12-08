@@ -1,0 +1,88 @@
+2026-12-08 21:07:04 | INFO    | === Stage 1: load raw data and check schema ===
+2026-12-08 21:07:04 | INFO    |   schema check passed for train.csv, store.csv, test.csv
+2026-12-08 21:07:04 | INFO    | === Stage 2: profile BEFORE cleaning ===
+2026-12-08 21:07:04 | INFO    | train.csv (raw): 637,774 rows x 9 columns
+2026-12-08 21:07:04 | INFO    |   missing values: {'Store': 19301, 'DayOfWeek': 19017, 'Sales': 19027, 'Customers': 19091, 'Open': 19186, 'Promo': 19194, 'StateHoliday': 19254, 'SchoolHoliday': 19337}
+2026-12-08 21:07:04 | INFO    |   StateHoliday values: {'0': 599227, '<missing>': 19254, 'a': 12798, 'b': 4335, 'c': 2160}
+2026-12-08 21:07:04 | INFO    |   closed days (Open=0): 105,675
+2026-12-08 21:07:04 | INFO    |   open with zero sales: 40
+2026-12-08 21:07:04 | INFO    |   date range: 2013-01-01 to 2014-07-31
+2026-12-08 21:07:04 | INFO    | store.csv (raw): 1,115 rows x 10 columns
+2026-12-08 21:07:04 | INFO    |   missing values: {'CompetitionDistance': 3, 'CompetitionOpenSinceMonth': 354, 'CompetitionOpenSinceYear': 354, 'Promo2SinceWeek': 544, 'Promo2SinceYear': 544, 'PromoInterval': 544}
+2026-12-08 21:07:04 | INFO    | === Stage 3: clean ===
+2026-12-08 21:07:05 | INFO    |   ensure_datetime: 637,774 -> 637,774 | Date parsed to datetime64
+2026-12-08 21:07:05 | INFO    |   derive_day_of_week: 637,774 -> 637,774 | 19017 missing DayOfWeek values recomputed from Date
+2026-12-08 21:07:05 | INFO    |   drop_missing_critical: 637,774 -> 530,725 | 107049 rows missing Store/Sales/Open/Promo/holiday values removed
+2026-12-08 21:07:05 | INFO    |   standardise_state_holiday: 530,725 -> 530,725 | Unified integer 0 and text '0'; allowed codes 0/a/b/c
+2026-12-08 21:07:05 | INFO    |   drop_duplicate_store_days: 530,725 -> 530,725 | One row per Store and Date
+2026-12-08 21:07:05 | INFO    |   remove_closed_days: 530,725 -> 439,962 | 90763 closed-store days removed
+2026-12-08 21:07:05 | INFO    |   remove_open_zero_sales: 439,962 -> 439,929 | 33 open days with zero sales removed
+2026-12-08 21:07:05 | INFO    |   store_competition_distance: 1,115 -> 1,115 | 3 missing values filled with median (2325 m) and flagged
+2026-12-08 21:07:05 | INFO    |   store_competition_open_since: 1,115 -> 1,115 | 354 unknown opening dates set to 0 (unknown)
+2026-12-08 21:07:05 | INFO    |   store_promo2_fields: 1,115 -> 1,115 | 544 stores without Promo2 given 0 / 'None'
+2026-12-08 21:07:05 | INFO    |   test_missing_open: 33,708 -> 33,708 | 0 missing Open values in test.csv set to 1 (open)
+2026-12-08 21:07:05 | INFO    | === Stage 4: profile AFTER cleaning ===
+2026-12-08 21:07:05 | INFO    | sales (clean): 439,929 rows x 9 columns
+2026-12-08 21:07:05 | INFO    |   missing values: {'Customers': 13217}
+2026-12-08 21:07:05 | INFO    |   StateHoliday values: {'0': 439449, 'a': 367, 'b': 81, 'c': 32}
+2026-12-08 21:07:05 | INFO    |   closed days (Open=0): 0
+2026-12-08 21:07:05 | INFO    |   open with zero sales: 0
+2026-12-08 21:07:05 | INFO    |   date range: 2013-01-01 to 2014-07-31
+2026-12-08 21:07:05 | INFO    | store (clean): 1,115 rows x 11 columns
+2026-12-08 21:07:05 | INFO    |   missing values: none
+2026-12-08 21:07:05 | INFO    | === Stage 5: validation checks (clean data) ===
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: no_missing_values - 0 missing cells (excl. Customers)
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: date_is_datetime - datetime64[us]
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: state_holiday_codes - ['0', 'a', 'b', 'c']
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: unique_store_date - Store + Date is unique
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: only_open_days - Open == 1 for every row
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: sales_positive - min Sales = 133
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_sales: store_id_range - 1115 stores
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_store: store_rows - 1115 rows (expected 1115)
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_store: store_no_missing - 0 missing cells
+2026-12-08 21:07:05 | INFO    |   [PASS] clean_store: store_unique_id - Store is unique
+2026-12-08 21:07:05 | INFO    | === Stage 6: save to SQLite database (single transaction) ===
+2026-12-08 21:07:05 | INFO    |   committed to rossmann.db: {'sales_clean': 439929, 'store_clean': 1115, 'test_clean': 33708}
+2026-12-08 21:07:06 | INFO    |   [PASS] database: db_sales_row_count - 439,929 in DB vs 439,929 in memory
+2026-12-08 21:07:06 | INFO    |   [PASS] database: db_store_row_count - 1,115 stores
+2026-12-08 21:07:06 | INFO    |   [PASS] database: db_sales_total_matches - total sales 3,007,804,050
+2026-12-08 21:07:06 | INFO    |   [PASS] database: db_no_orphan_stores - 0 sales rows without a store
+2026-12-08 21:07:06 | INFO    |   [PASS] database: db_unique_store_date - 0 duplicated Store+Date keys
+2026-12-08 21:07:06 | INFO    | === Stage 7: feature engineering (from database) ===
+2026-12-08 21:07:07 | INFO    |   [PASS] features: feature_columns_present - missing: []
+2026-12-08 21:07:07 | INFO    |   [PASS] features: features_no_missing - no NaN in model features
+2026-12-08 21:07:07 | INFO    |   [PASS] features: no_customers_leakage - Customers excluded from features
+2026-12-08 21:07:07 | INFO    |   [PASS] features: row_count_preserved - 439,929 rows after merge (expected 439,929)
+2026-12-08 21:07:07 | INFO    |   20 model features: Store, DayOfWeek, Promo, SchoolHoliday, StateHoliday_code, StoreType_code, Assortment_code, CompetitionDistance, CompetitionDistanceMissing, CompetitionOpenMonths, Promo2, Promo2Weeks, IsPromo2Month, Year, Month, Day, WeekOfYear, IsWeekend, IsMonthStart, IsMonthEnd
+2026-12-08 21:07:09 | INFO    | === Stage 8: time-based split and model comparison ===
+2026-12-08 21:07:09 | INFO    |   training rows: 410,600 (to 2014-06-19) | validation rows: 29,329 (2014-06-20 to 2014-07-31)
+2026-12-08 21:08:32 | INFO    |   calibration factor learned on inner hold-out: 0.988
+2026-12-08 21:08:32 | INFO    |   RMSPE Naive median: 0.1387
+2026-12-08 21:08:32 | INFO    |   RMSPE Random forest: 0.1385
+2026-12-08 21:08:32 | INFO    |   RMSPE Gradient boosting (calibrated): 0.1356
+2026-12-08 21:08:32 | INFO    |   best model: Gradient boosting (calibrated) (2.2% lower RMSPE than the naive benchmark)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type a | Naive median: 0.1403 (16,059 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type a | Random forest: 0.1399 (16,059 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type a | Gradient boosting (calibrated): 0.1358 (16,059 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type b | Naive median: 0.1173 (566 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type b | Random forest: 0.1062 (566 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type b | Gradient boosting (calibrated): 0.1030 (566 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type c | Naive median: 0.1447 (4,108 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type c | Random forest: 0.1463 (4,108 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type c | Gradient boosting (calibrated): 0.1436 (4,108 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type d | Naive median: 0.1340 (8,596 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type d | Random forest: 0.1337 (8,596 rows)
+2026-12-08 21:08:32 | INFO    |   RMSPE store type d | Gradient boosting (calibrated): 0.1334 (8,596 rows)
+2026-12-08 21:08:32 | INFO    |   top 5 features: StorePromoMean (0.727), StoreDowMean (0.130), WeekOfYear (0.030), Day (0.027), DayOfWeek (0.023)
+2026-12-08 21:08:32 | INFO    | === Stage 9: save outputs and charts ===
+2026-12-08 21:08:33 | INFO    |   4 charts saved (chart_*.png)
+2026-12-08 21:08:33 | INFO    | === Stage 10: six-week forward forecasts and inventory plan ===
+2026-12-08 21:08:44 | INFO    |   33,708 forecasts for 934 stores, 2014-08-01 to 2014-09-11
+2026-12-08 21:08:44 | WARNING |   181 stores have no rows in test.csv, so no forecast (listed in stores_without_forecast.csv)
+2026-12-08 21:08:44 | INFO    |   inventory plan for 934 stores (lead time 7 days, service level 95%; values in sales value, not units)
+2026-12-08 21:08:44 | INFO    |   19/19 validation checks passed
+2026-12-08 21:08:44 | INFO    | Pipeline finished in 99.8 s. Outputs in docs/week5 and data/processed.
+
+real	1m41.114s
+user	3m8.775s
+sys	0m1.151s

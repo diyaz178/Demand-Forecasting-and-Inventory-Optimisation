@@ -1,0 +1,5 @@
+2026-12-08 21:08:53 | INFO    | === Stage 1: load raw data and check schema ===
+2026-12-08 21:08:53 | ERROR   | Pipeline stopped: SchemaError: store.csv is missing required column(s): ['StoreType']
+ERROR: store.csv is missing required column(s): ['StoreType']
+What to do: Check that the file is the original Rossmann CSV and that no columns were renamed or deleted.
+Full details: /home/claude/w5/docs/week5/pipeline.log

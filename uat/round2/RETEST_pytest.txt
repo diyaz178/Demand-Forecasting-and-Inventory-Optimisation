@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/w5
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 39 items
+
+tests/test_integration.py::test_pipeline_runs_end_to_end PASSED          [  2%]
+tests/test_integration.py::test_all_validation_checks_pass PASSED        [  5%]
+tests/test_integration.py::test_expected_outputs_created PASSED          [  7%]
+tests/test_integration.py::test_log_records_key_events PASSED            [ 10%]
+tests/test_integration.py::test_database_tables_created PASSED           [ 12%]
+tests/test_integration.py::test_database_matches_memory PASSED           [ 15%]
+tests/test_integration.py::test_row_counts_reconcile_with_cleaning_log PASSED [ 17%]
+tests/test_integration.py::test_predictions_cover_validation_period PASSED [ 20%]
+tests/test_integration.py::test_test_file_cleaned_and_stored PASSED      [ 23%]
+tests/test_integration.py::test_failed_write_rolls_back PASSED           [ 25%]
+tests/test_integration.py::test_consistency_check_detects_orphan_store PASSED [ 28%]
+tests/test_integration.py::test_missing_column_stops_pipeline PASSED     [ 30%]
+tests/test_integration.py::test_missing_file_gives_clear_error PASSED    [ 33%]
+tests/test_integration.py::test_cr01_forward_forecasts_cover_every_test_row PASSED [ 35%]
+tests/test_integration.py::test_cr01_stores_without_forecast_listed PASSED [ 38%]
+tests/test_integration.py::test_cr05_inventory_plan_one_row_per_forecast_store PASSED [ 41%]
+tests/test_integration.py::test_cr02_store_report_for_valid_store PASSED [ 43%]
+tests/test_integration.py::test_cr02_store_report_rejects_bad_store[999-does not exist] PASSED [ 46%]
+tests/test_integration.py::test_cr02_store_report_rejects_bad_store[4-has no rows in test.csv] PASSED [ 48%]
+tests/test_integration.py::test_cr03_cli_shows_plain_error_without_traceback PASSED [ 51%]
+tests/test_pipeline.py::test_state_holiday_mixed_types_unified PASSED    [ 53%]
+tests/test_pipeline.py::test_state_holiday_rejects_unknown_code PASSED   [ 56%]
+tests/test_pipeline.py::test_missing_values_handled PASSED               [ 58%]
+tests/test_pipeline.py::test_date_parsed PASSED                          [ 61%]
+tests/test_pipeline.py::test_invalid_date_fails PASSED                   [ 64%]
+tests/test_pipeline.py::test_clean_sales_removes_closed_zero_and_duplicates PASSED [ 66%]
+tests/test_pipeline.py::test_clean_store_has_no_missing_and_flags_distance PASSED [ 69%]
+tests/test_pipeline.py::test_features_built_without_leakage PASSED       [ 71%]
+tests/test_pipeline.py::test_merge_fails_on_unknown_store PASSED         [ 74%]
+tests/test_pipeline.py::test_time_split_has_no_overlap PASSED            [ 76%]
+tests/test_pipeline.py::test_validation_detects_bad_data PASSED          [ 79%]
+tests/test_pipeline.py::test_rmspe_known_value PASSED                    [ 82%]
+tests/test_pipeline.py::test_store_level_features_use_training_window_only PASSED [ 84%]
+tests/test_week5.py::test_recent_features_ignore_sales_after_origin PASSED [ 87%]
+tests/test_week5.py::test_recent_features_fill_unknown_store PASSED      [ 89%]
+tests/test_week5.py::test_z_value_and_bad_service_level PASSED           [ 92%]
+tests/test_week5.py::test_inventory_formula_hand_worked PASSED           [ 94%]
+tests/test_week5.py::test_inventory_rejects_bad_lead_time PASSED         [ 97%]
+tests/test_week5.py::test_stores_without_forecast PASSED                 [100%]
+
+============================== 39 passed in 2.60s ==============================

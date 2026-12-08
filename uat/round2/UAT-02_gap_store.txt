@@ -1,0 +1,1 @@
+ERROR: Store 13 has no rows in test.csv, so it has no forecast (see stores_without_forecast.csv).

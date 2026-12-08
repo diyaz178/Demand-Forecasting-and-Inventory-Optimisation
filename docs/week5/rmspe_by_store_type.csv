@@ -1,0 +1,13 @@
+StoreType,model,rmspe,rows
+a,Naive median,0.1487150642751722,21694
+a,Random forest,0.16332649644692127,21694
+a,Gradient boosting (calibrated),0.14524028545056974,21694
+b,Naive median,0.15254308494040558,714
+b,Random forest,0.11638096054159756,714
+b,Gradient boosting (calibrated),0.10627290953669091,714
+c,Naive median,0.14687385692516927,5328
+c,Random forest,0.1671371260860259,5328
+c,Gradient boosting (calibrated),0.1429463535346034,5328
+d,Naive median,0.1368393521622686,12546
+d,Random forest,0.15358954051338447,12546
+d,Gradient boosting (calibrated),0.13604270230745594,12546

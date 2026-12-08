@@ -1,0 +1,17 @@
+2026-12-08 20:59:09 | INFO    | === Stage 1: load raw data and check schema ===
+2026-12-08 20:59:09 | ERROR   | Pipeline stopped: SchemaError: store.csv is missing required column(s): ['StoreType']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/w5/src/run_pipeline.py", line 146, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/w5/src/run_pipeline.py", line 73, in main
+    train, test, store = load_raw(cfg)
+                         ~~~~~~~~^^^^^
+  File "/home/claude/w5/src/data_loading.py", line 83, in load_raw
+    check_schema(store, "store")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/w5/src/data_loading.py", line 56, in check_schema
+    raise SchemaError(f"{name}.csv is missing required column(s): {missing}")
+src.data_loading.SchemaError: store.csv is missing required column(s): ['StoreType']

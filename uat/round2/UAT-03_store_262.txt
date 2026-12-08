@@ -1,0 +1,14 @@
+
+STORE 262  (type b, assortment a)
+Six-week sales forecast
+  Week 1  01 Aug - 07 Aug  open 7 days      145,023
+  Week 2  08 Aug - 14 Aug  open 7 days      134,498
+  Week 3  15 Aug - 21 Aug  open 7 days      134,448
+  Week 4  22 Aug - 28 Aug  open 7 days      132,281
+  Week 5  29 Aug - 04 Sep  open 7 days      147,906
+  Week 6  05 Sep - 11 Sep  open 7 days      136,050
+  Total                                830,206
+Accuracy on the last six known weeks: RMSPE 0.107 (forecasts were on average about 11% away from actual sales)
+Inventory guidance (sales value, lead time 7 days, service level 95%):
+  safety stock 8,442   reorder point 146,810
+Chart saved: /home/claude/w5/docs/week5/store_262_forecast.png

@@ -1,0 +1,4 @@
+model,rmspe
+Naive median,0.14494286493220546
+Random forest,0.16015078220068513
+Gradient boosting (calibrated),0.14151964762612143
