@@ -32,9 +32,9 @@ def check_clean_sales(df):
     ]
 
 
-def check_clean_store(store):
+def check_clean_store(store, expected_stores=1115):
     return [
-        ("store_rows", len(store) == 1115, f"{len(store)} rows"),
+        ("store_rows", len(store) == expected_stores, f"{len(store)} rows (expected {expected_stores})"),
         ("store_no_missing", not store.isna().any().any(),
          f"{int(store.isna().sum().sum())} missing cells"),
         ("store_unique_id", store["Store"].is_unique, "Store is unique"),

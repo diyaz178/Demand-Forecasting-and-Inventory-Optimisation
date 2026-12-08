@@ -38,19 +38,52 @@ def load_config(path=None):
         return json.load(f)
 
 
+REQUIRED_COLUMNS = {
+    "train": ["Store", "DayOfWeek", "Date", "Sales", "Customers", "Open", "Promo", "StateHoliday", "SchoolHoliday"],
+    "test": ["Id", "Store", "DayOfWeek", "Date", "Open", "Promo", "StateHoliday", "SchoolHoliday"],
+    "store": ["Store", "StoreType", "Assortment", "CompetitionDistance", "CompetitionOpenSinceMonth",
+              "CompetitionOpenSinceYear", "Promo2", "Promo2SinceWeek", "Promo2SinceYear", "PromoInterval"],
+}
+
+
+class SchemaError(ValueError):
+    """Raised when an input file does not have the expected columns."""
+
+
+def check_schema(df, name):
+    missing = [c for c in REQUIRED_COLUMNS[name] if c not in df.columns]
+    if missing:
+        raise SchemaError(f"{name}.csv is missing required column(s): {missing}")
+    return True
+
+
 def _read(path, dtypes):
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"Input file not found: {path}. Place the Rossmann CSVs in data/raw.")
     cols = pd.read_csv(path, nrows=0).columns
     use = {k: v for k, v in dtypes.items() if k in cols}
     parse = ["Date"] if "Date" in cols else None
     return pd.read_csv(path, dtype=use, parse_dates=parse)
 
 
+def resolve(path_str):
+    """Relative paths in the config are relative to the project root."""
+    p = Path(path_str)
+    return p if p.is_absolute() else PROJECT_ROOT / p
+
+
 def load_raw(config=None):
-    """Return (train, test, store) DataFrames from data/raw."""
+    """Return (train, test, store) DataFrames from the raw data folder, schema-checked."""
     config = config or load_config()
-    raw = PROJECT_ROOT / config["raw_dir"]
+    raw = resolve(config["raw_dir"])
     train = _read(raw / config["files"]["train"], TRAIN_DTYPES)
     store = _read(raw / config["files"]["store"], STORE_DTYPES)
+    check_schema(train, "train")
+    check_schema(store, "store")
     test_path = raw / config["files"]["test"]
-    test = _read(test_path, TRAIN_DTYPES) if test_path.exists() else None
+    test = None
+    if test_path.exists():
+        test = _read(test_path, TRAIN_DTYPES)
+        check_schema(test, "test")
     return train, test, store
