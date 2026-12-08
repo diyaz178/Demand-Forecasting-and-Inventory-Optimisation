@@ -6,6 +6,7 @@
    first machine-learning model.
 """
 import numpy as np
+import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 
 from .feature_engineering import FEATURES, TARGET
@@ -54,9 +55,25 @@ def random_forest(train, valid, seed=42, sample=300_000):
     return pred, importance
 
 
-def evaluate(train, valid, seed=42):
-    results = {}
-    results["Naive median (Store x DayOfWeek x Promo)"] = rmspe(valid[TARGET], naive_median(train, valid))
-    rf_pred, importance = random_forest(train, valid, seed=seed)
-    results["Random forest (engineered features)"] = rmspe(valid[TARGET], rf_pred)
-    return results, importance
+NAIVE, RF = "Naive median", "Random forest"
+
+
+def evaluate(train, valid, seed=42, sample=300_000):
+    """Return overall RMSPE per model, feature importance, and validation rows with predictions."""
+    out = valid.copy().reset_index(drop=True)
+    out["pred_naive"] = naive_median(train, valid)
+    out["pred_rf"], importance = random_forest(train, valid, seed=seed, sample=sample)
+    results = {NAIVE: rmspe(out[TARGET], out["pred_naive"]), RF: rmspe(out[TARGET], out["pred_rf"])}
+    return results, importance, out
+
+
+MODEL_PRED_COLUMNS = {NAIVE: "pred_naive", RF: "pred_rf", "Gradient boosting (calibrated)": "pred_gbm"}
+
+
+def rmspe_by_group(pred, group="StoreType"):
+    rows = []
+    for g, d in pred.groupby(group):
+        for model, col in MODEL_PRED_COLUMNS.items():
+            if col in d:
+                rows.append({group: g, "model": model, "rmspe": rmspe(d[TARGET], d[col]), "rows": len(d)})
+    return pd.DataFrame(rows)
