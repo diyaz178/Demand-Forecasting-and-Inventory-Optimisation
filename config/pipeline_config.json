@@ -1,7 +1,8 @@
 {
   "raw_dir": "data/raw",
   "processed_dir": "data/processed",
-  "reports_dir": "docs/week3",
+  "reports_dir": "docs/week5",
+  "database": "data/processed/rossmann.db",
   "files": {
     "train": "train.csv",
     "test": "test.csv",
@@ -9,5 +10,11 @@
   },
   "validation_weeks": 6,
   "competition_distance_fill": "median",
-  "random_seed": 42
+  "random_seed": 42,
+  "rf_sample_rows": 300000,
+  "expected_stores": 1115,
+  "inventory": {
+    "lead_time_days": 7,
+    "service_level": 0.95
+  }
 }
